@@ -8,18 +8,33 @@ namespace Chronometer
     {
         public MainForm()
         {
-            Title = "My Eto Form";
-            MinimumSize = new Size(200, 200);
+            Title = "Chronometer";
+            MinimumSize = new Size(640, 480);
+
+            var nameBox = new TextBox { PlaceholderText = "My Event" };
+            var showButton = new Button { Text = "Show" };
+            var hideButton = new Button { Text = "Hide" };
 
             Content = new StackLayout
             {
                 Padding = 10,
                 Items =
                 {
-                    "Hello World!",
-					// add more controls here
-				}
+                    "Event Name:",
+                    nameBox,
+                    new StackLayout
+                    {
+                        Orientation = Orientation.Horizontal,
+                        Items = 
+                        {
+                            showButton,
+                            hideButton
+                        }
+                    }
+                }
             };
+
+
 
             // create a few commands that can be used for the menu and toolbar
             var clickMe = new Command { MenuText = "Click Me!", ToolBarText = "Click Me!" };
@@ -49,9 +64,6 @@ namespace Chronometer
                 QuitItem = quitCommand,
                 AboutItem = aboutCommand
             };
-
-            // create toolbar			
-            ToolBar = new ToolBar { Items = { clickMe } };
         }
     }
 }
