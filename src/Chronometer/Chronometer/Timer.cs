@@ -1,6 +1,6 @@
-using System;
-using Eto.Forms;
 using Eto.Drawing;
+using Eto.Forms;
+using System;
 
 namespace Chronometer
 {
@@ -12,6 +12,7 @@ namespace Chronometer
 			{
 				field = value;
                 displayTime = TimeOnly.FromDateTime(DateTime.Now) - value;
+                timeLabel.Text = displayTime.ToString();
 
             }
 		}
@@ -32,6 +33,17 @@ namespace Chronometer
             VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
             Wrap = Eto.Forms.WrapMode.Word
         };
+        private Label timeLabel = new Label
+        {
+            Text = "Event name",
+            TextAlignment = Eto.Forms.TextAlignment.Center,
+            VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
+            Wrap = Eto.Forms.WrapMode.Word
+        };
+        private UITimer timer = new UITimer
+        {
+            Interval = 0.1,
+        };
 
         public Timer()
 		{
@@ -50,10 +62,25 @@ namespace Chronometer
 				}
 			};
 
-			//make window draggable with no border
+            //setup timer starting and stopping when timer is shown
+            timer.Elapsed += (sender, e) =>
+            {
+                displayTime = TimeOnly.FromDateTime(DateTime.Now) - eventTime;
+                timeLabel.Text = displayTime.ToString();
+            };
+            timer.Start();
+            
+
+            //make window draggable with no border
             WindowStyle = WindowStyle.None;
             MovableByWindowBackground = true;
 			BackgroundColor = SystemColors.WindowBackground;
+
+
+			this.Closed += (sender, e) =>
+			{
+				timer.Stop();
+			};
         }
 	}
 }
