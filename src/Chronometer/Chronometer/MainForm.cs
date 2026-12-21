@@ -12,6 +12,18 @@ namespace Chronometer
             MinimumSize = new Size(640, 480);
 
             var nameBox = new TextBox { PlaceholderText = "My Event" };
+            var hour_box = new NumericStepper 
+            { 
+                MinValue = 1, 
+                MaxValue = 24,
+                FormatString = "00"
+            };
+            var minute_box = new NumericStepper 
+            { 
+                MinValue = 0, 
+                MaxValue = 59,
+                FormatString = "00"
+            };
             var showButton = new Button { Text = "Show" };
             var hideButton = new Button { Text = "Hide" };
 
@@ -20,8 +32,19 @@ namespace Chronometer
                 Padding = 10,
                 Items =
                 {
-                    "Event Name:",
+                    "Event Name: ",
                     nameBox,
+                    "Event Time: ",
+                    new StackLayout
+                    {
+                        Orientation = Orientation.Horizontal,
+                        Items =
+                        {
+                            hour_box,
+                            ":",
+                            minute_box
+                        }
+                    },
                     new StackLayout
                     {
                         Orientation = Orientation.Horizontal,
