@@ -6,7 +6,34 @@ namespace Chronometer
 {
 	public partial class Timer : Form
 	{
-		public Timer()
+		public TimeOnly eventTime { 
+			get;
+			set
+			{
+				field = value;
+                displayTime = TimeOnly.FromDateTime(DateTime.Now) - value;
+
+            }
+		}
+        public string eventName 
+		{ 
+			get; 
+			set
+			{
+				nameLabel.Text = value;
+				field = value;
+			}
+		}
+		private TimeSpan displayTime;
+		private Label nameLabel = new Label
+        {
+            Text = "Event name",
+            TextAlignment = Eto.Forms.TextAlignment.Center,
+            VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
+            Wrap = Eto.Forms.WrapMode.Word
+        };
+
+        public Timer()
 		{
 			Title = "Timer";
 
@@ -17,7 +44,9 @@ namespace Chronometer
 				Padding = 10,
 				Items =
 				{
-					"Hello World!",
+                    nameLabel,
+					"will start in",
+					displayTime.ToString()
 				}
 			};
 

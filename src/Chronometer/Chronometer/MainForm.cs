@@ -7,28 +7,28 @@ namespace Chronometer
 {
     public partial class MainForm : Form
     {
+        private NumericStepper hourBox = new NumericStepper
+        {
+            MinValue = 1,
+            MaxValue = 24,
+            FormatString = "00"
+        };
+        private NumericStepper minuteBox = new NumericStepper
+        {
+            MinValue = 0,
+            MaxValue = 59,
+            FormatString = "00"
+        };
+        private TextBox nameBox = new TextBox { PlaceholderText = "My Event" };
+        private Timer timerForm = new Timer();
+
         public MainForm()
         {
             Title = "Chronometer";
             MinimumSize = new Size(640, 480);
 
-            var nameBox = new TextBox { PlaceholderText = "My Event" };
-            var hour_box = new NumericStepper 
-            { 
-                MinValue = 1, 
-                MaxValue = 24,
-                FormatString = "00"
-            };
-            var minute_box = new NumericStepper 
-            { 
-                MinValue = 0, 
-                MaxValue = 59,
-                FormatString = "00"
-            };
-            var timerForm = new Timer();
-
             var showButton = new Button { Text = "Show" };
-            showButton.Click += (sender, e) => timerForm.Visible = true;
+            showButton.Click += (sender, e) => showBox();
 
             var hideButton = new Button { Text = "Hide" };
             hideButton.Click += (sender, e) => timerForm.Visible = false;
@@ -47,9 +47,9 @@ namespace Chronometer
                         Orientation = Orientation.Horizontal,
                         Items =
                         {
-                            hour_box,
+                            hourBox,
                             ":",
-                            minute_box
+                            minuteBox
                         }
                     },
                     new StackLayout
@@ -94,6 +94,12 @@ namespace Chronometer
                 QuitItem = quitCommand,
                 AboutItem = aboutCommand
             };
+        }
+        private void showBox()
+        {
+            timerForm.eventName = nameBox.Text;
+            timerForm.eventTime = new TimeOnly((int)hourBox.Value, (int)minuteBox.Value);
+            timerForm.Visible = true;
         }
     }
 }
