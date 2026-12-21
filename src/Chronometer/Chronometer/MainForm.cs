@@ -9,8 +9,8 @@ namespace Chronometer
     {
         private NumericStepper hourBox = new NumericStepper
         {
-            MinValue = 1,
-            MaxValue = 24,
+            MinValue = 0,
+            MaxValue = 23,
             FormatString = "00"
         };
         private NumericStepper minuteBox = new NumericStepper
@@ -98,6 +98,9 @@ namespace Chronometer
         private void showBox()
         {
             timerForm.eventName = nameBox.Text;
+            Console.WriteLine(hourBox.Value);
+            Console.WriteLine(minuteBox.Value);
+
             timerForm.eventTime = new TimeOnly((int)hourBox.Value, (int)minuteBox.Value);
             timerForm.Visible = true;
         }
