@@ -1,6 +1,7 @@
 using Eto.Drawing;
 using Eto.Forms;
 using System;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
 namespace Chronometer
 {
@@ -24,8 +25,14 @@ namespace Chronometer
                 MaxValue = 59,
                 FormatString = "00"
             };
+            var timerForm = new Timer();
+
             var showButton = new Button { Text = "Show" };
+            showButton.Click += (sender, e) => timerForm.Visible = true;
+
             var hideButton = new Button { Text = "Hide" };
+            hideButton.Click += (sender, e) => timerForm.Visible = false;
+
 
             Content = new StackLayout
             {
