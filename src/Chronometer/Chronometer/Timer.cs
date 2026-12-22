@@ -20,8 +20,7 @@ namespace Chronometer
 			set
 			{
 				field = value;
-                displayTime = TimeOnly.FromDateTime(DateTime.Now) - value;
-                timeLabel.Text = displayTime.ToString();
+                timeLabel.Text = getCountdownString();
 
             }
 		}
@@ -34,7 +33,6 @@ namespace Chronometer
 				field = value;
 			}
 		}
-		private TimeSpan displayTime;
 		private Label nameLabel = new Label
         {
             Text = "Event name",
@@ -75,8 +73,7 @@ namespace Chronometer
             //setup timer starting and stopping when timer is shown
             timer.Elapsed += (sender, e) =>
             {
-                displayTime = eventTime - TimeOnly.FromDateTime(DateTime.Now);
-                timeLabel.Text = displayTime.ToString();
+                timeLabel.Text = getCountdownString();
             };
             
 
@@ -102,6 +99,19 @@ namespace Chronometer
             {
                 timer.Stop();
             }
+        }
+        private string getCountdownString()
+        {
+            var currentTime = TimeOnly.FromDateTime(DateTime.Now);
+            if (eventTime < currentTime) //event time is earlier than current time
+            {
+                var zeroTime = new TimeSpan(0, 0, 0);
+                return zeroTime.ToString();
+            }
+
+            var deltaTime = eventTime - currentTime;
+            TimeSpan roundedTime = TimeSpan.FromSeconds(Math.Round(deltaTime.TotalSeconds));
+            return roundedTime.ToString();
         }
 	}
 }
