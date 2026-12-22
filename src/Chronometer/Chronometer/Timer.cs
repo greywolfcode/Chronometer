@@ -89,6 +89,7 @@ namespace Chronometer
 			this.Closed += (sender, e) =>
 			{
 				timer.Stop();
+                timer.Dispose();
 			};
         }
         private void onVisibilityChanged(bool Visible)
