@@ -6,6 +6,15 @@ namespace Chronometer
 {
 	public partial class Timer : Form
 	{
+        public override bool Visible 
+        { 
+            get => base.Visible;
+            set
+            {
+                base.Visible = value;
+                onVisibilityChanged(value);
+            }
+        }
 		public TimeOnly eventTime { 
 			get;
 			set
@@ -81,6 +90,17 @@ namespace Chronometer
 			{
 				timer.Stop();
 			};
+        }
+        private void onVisibilityChanged(bool Visible)
+        {
+            if (Visible)
+            {
+                timer.Start();
+            }
+            else
+            {
+                timer.Stop();
+            }
         }
 	}
 }
