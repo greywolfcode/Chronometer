@@ -98,10 +98,8 @@ namespace Chronometer
         private void showBox()
         {
             timerForm.eventName = nameBox.Text;
-            Console.WriteLine(hourBox.Value);
-            Console.WriteLine(minuteBox.Value);
-
             timerForm.eventTime = new TimeOnly((int)hourBox.Value, (int)minuteBox.Value);
+
             timerForm.Visible = true;
         }
     }

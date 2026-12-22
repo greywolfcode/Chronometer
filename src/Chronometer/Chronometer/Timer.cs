@@ -44,15 +44,16 @@ namespace Chronometer
         };
         private Label timeLabel = new Label
         {
-            Text = "Event name",
+            Text = "Event time",
             TextAlignment = Eto.Forms.TextAlignment.Center,
             VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
             Wrap = Eto.Forms.WrapMode.Word
         };
         private UITimer timer = new UITimer
         {
-            Interval = 0.1,
+            Interval = 0.5
         };
+
 
         public Timer()
 		{
@@ -67,17 +68,16 @@ namespace Chronometer
 				{
                     nameLabel,
 					"will start in",
-					displayTime.ToString()
-				}
+                    timeLabel
+                }
 			};
 
             //setup timer starting and stopping when timer is shown
             timer.Elapsed += (sender, e) =>
             {
-                displayTime = TimeOnly.FromDateTime(DateTime.Now) - eventTime;
+                displayTime = eventTime - TimeOnly.FromDateTime(DateTime.Now);
                 timeLabel.Text = displayTime.ToString();
             };
-            timer.Start();
             
 
             //make window draggable with no border
@@ -90,7 +90,7 @@ namespace Chronometer
 			{
 				timer.Stop();
                 timer.Dispose();
-			};
+            };
         }
         private void onVisibilityChanged(bool Visible)
         {
