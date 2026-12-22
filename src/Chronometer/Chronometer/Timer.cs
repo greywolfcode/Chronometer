@@ -38,14 +38,16 @@ namespace Chronometer
             Text = "Event name",
             TextAlignment = Eto.Forms.TextAlignment.Center,
             VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
-            Wrap = Eto.Forms.WrapMode.Word
+            Wrap = Eto.Forms.WrapMode.Word,
+            Font = SystemFonts.Default(16)
         };
         private Label timeLabel = new Label
         {
             Text = "Event time",
             TextAlignment = Eto.Forms.TextAlignment.Center,
             VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
-            Wrap = Eto.Forms.WrapMode.Word
+            Wrap = Eto.Forms.WrapMode.Word,
+            Font = SystemFonts.Default(48)
         };
         private UITimer timer = new UITimer
         {
@@ -57,11 +59,10 @@ namespace Chronometer
 		{
 			Title = "Timer";
 
-            MinimumSize = new Size(200, 200);
-
             Content = new StackLayout
 			{
-				Padding = 10,
+                HorizontalContentAlignment = HorizontalAlignment.Center,
+                Padding = 10,
 				Items =
 				{
                     nameLabel,
