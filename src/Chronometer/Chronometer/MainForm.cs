@@ -1,7 +1,6 @@
 using Eto.Drawing;
 using Eto.Forms;
 using System;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
 namespace Chronometer
 {
@@ -33,6 +32,26 @@ namespace Chronometer
             Developers = new string[] { "greywolfcode" },
             Copyright = "Copyright (c) 2026 greywolfcode",
             License = Chronometer.Licenses.LICENSE
+        };
+        private Dialog thirdPartyLicenseDialog = new Dialog
+        { 
+            Title = "3rd party Licenses",
+            Width = 480,
+            Height = 360,
+            Content = new StackLayout
+            {
+                HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                VerticalContentAlignment = VerticalAlignment.Stretch,
+                Items =
+                {
+                    new TextArea
+                    {
+                        Text = "Eto.Forms 2.13.0:\n\n" + Chronometer.Licenses.EtoForms,
+                        Height = 360
+                    }
+                }
+            }
+
         };
 
 
@@ -82,17 +101,18 @@ namespace Chronometer
             var quitCommand = new Command { MenuText = "Quit", Shortcut = Application.Instance.CommonModifier | Keys.Q };
             quitCommand.Executed += (sender, e) => Application.Instance.Quit();
 
-            var aboutCommand = new Command { MenuText = "About..." };
+            var aboutCommand = new Command { MenuText = "About" };
             aboutCommand.Executed += (sender, e) => about.ShowDialog(this);
+
+            var licenseThirdPartyCommand = new Command { MenuText = "Third Party Licenses" };
+            licenseThirdPartyCommand.Executed += (sender, e) => thirdPartyLicenseDialog.ShowModal();
 
             // create menu
             Menu = new MenuBar
             {
-                Items =
+                HelpItems =
                 {
-				},
-                ApplicationItems =
-                {
+                    licenseThirdPartyCommand
                 },
                 QuitItem = quitCommand,
                 AboutItem = aboutCommand
