@@ -32,6 +32,7 @@ namespace Chronometer
             WebsiteLabel = "Source Code",
             Developers = new string[] { "greywolfcode" },
             Copyright = "Copyright (c) 2026 greywolfcode",
+            License = Chronometer.Licenses.LICENSE
         };
 
 
