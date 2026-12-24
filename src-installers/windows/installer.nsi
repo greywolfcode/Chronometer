@@ -33,19 +33,9 @@ VIProductVersion 0.1.0.0
 
 #copy program files
 Section ""
-    SetOutPath $INSTDIR
-    File /r "..\..\src\Chronometer\Chronometer\bin\Wpf\Release\net10.0-windows\publish\win-x64\*.*"
-    File "..\..\LICENSE"
     WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Chronometer" "DisplayName" "Chronometer"
     WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Chronometer" "UninstallString" '"$INSTDIR\uninstall.exe"'
     WriteUninstaller "$INSTDIR\uninstall.exe"
-SectionEnd
-
-#copy all 3rd party licenses
-Section ""
-    SetOutPath "$INSTDIR\licenses-3rd-party"
-    File /r "..\..\docs\licenses-3rd-party\Eto.Forms*.*"
-    File /r "..\..\docs\licenses-3rd-party\Eto.Platform.Wpf*.*"
 SectionEnd
 
 #generate uninstaller

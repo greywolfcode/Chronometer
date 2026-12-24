@@ -31,4 +31,14 @@
     </EmbeddedResource>
   </ItemGroup>
 
+  <ItemGroup>
+	<Content Include="../../../LICENSE">
+		<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	</Content>
+	  
+	<Content Include="../../../docs/licenses-3rd-party/*.*">
+		<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	</Content>
+  </ItemGroup>
+
 </Project>
