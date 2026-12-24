@@ -26,7 +26,7 @@ namespace Chronometer
             Title = "About",
             ProgramName = "Chronometer",
             ProgramDescription = "Adjustable start timer for stream",
-            Version = "1.0.0",
+            Version = "0.1.0",
             Website = new Uri("https://github.com/greywolfcode/Chronometer"),
             WebsiteLabel = "Source Code",
             Developers = new string[] { "greywolfcode" },
