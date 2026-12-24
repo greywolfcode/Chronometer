@@ -6,6 +6,12 @@ Name "Chronometer"
 InstallDir "$LOCALAPPDATA\Chronometer\"
 OutFile "Install.exe"
 
+#app data
+VIAddVersionKey "ProductName" "Chronometer"
+VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 greywolfcode"
+VIAddVersionKey "FileDescription" "Chronometer Installer"
+VIAddVersionKey "ProductVersion" "0.1.0"
+
 #create pages
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "..\..\LICENSE"
