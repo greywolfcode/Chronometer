@@ -22,6 +22,7 @@ VIProductVersion 0.1.0.0
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "..\..\LICENSE"
 !insertmacro MUI_PAGE_DIRECTORY
+!insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
 
@@ -30,6 +31,18 @@ VIProductVersion 0.1.0.0
 !insertmacro MUI_UNPAGE_FINISH
 
 !insertmacro MUI_LANGUAGE "English"
+
+#Show greyed out option to install main app
+Section "Chronometer (Required)" SecMain
+    SectionIn RO
+    SetOutPath "$INSTDIR"
+SectionEnd
+
+#option to create desktop shortcut
+Section "Desktop Shortcut" SecDesktop
+  SetOutPath "$INSTDIR"
+  CreateShortCut "$DESKTOP\Chronometer.lnk" "$INSTDIR\Chronometer.exe"
+SectionEnd
 
 #copy program files
 Section ""
@@ -44,6 +57,8 @@ SectionEnd
 #generate uninstaller
 Section "Uninstall"
     Delete "$INSTDIR\uninstall.exe"
+    Delete "$DESKTOP\Chronometer.lnk"
+    ClearErrors #in case the shortcut doesn't exist
     
     !include ".\uninstall.nsh"
 
