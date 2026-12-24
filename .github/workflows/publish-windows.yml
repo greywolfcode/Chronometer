@@ -15,9 +15,6 @@ jobs:
 
     runs-on: windows-latest
 
-    env:
-      Solution_Name: Chronometer.sln
-
     steps:
 
     # Checkout repo
@@ -43,7 +40,7 @@ jobs:
     # Restore the application 
     - name: Restore the application
       working-directory: .\src\Chronometer
-      run: dotnet restore "$env:Solution_Name"
+      run: dotnet restore Chronometer.slnx
       env:
         Configuration: ${{ matrix.configuration }}
 
