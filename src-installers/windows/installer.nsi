@@ -33,6 +33,9 @@ VIProductVersion 0.1.0.0
 
 #copy program files
 Section ""
+    
+    !include ".\install.nsh"
+
     WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Chronometer" "DisplayName" "Chronometer"
     WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Chronometer" "UninstallString" '"$INSTDIR\uninstall.exe"'
     WriteUninstaller "$INSTDIR\uninstall.exe"
@@ -41,7 +44,8 @@ SectionEnd
 #generate uninstaller
 Section "Uninstall"
     Delete "$INSTDIR\uninstall.exe"
-    Delete "$INSTDIR\**\*.*"
-    RMDir $INSTDIR
+    
+    !include ".\uninstall.nsh"
+
     DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Chronometer"
 SectionEnd
