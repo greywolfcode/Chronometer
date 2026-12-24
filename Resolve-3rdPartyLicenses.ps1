@@ -1,3 +1,3 @@
-cd ".\src\Chronometer\"
+Set-Location "$PSScriptRoot\src\Chronometer\"
 dotnet nuget-license -i ".\Chronometer\Chronometer.csproj" -d "../../docs/licenses-3rd-party"
-cd "..\..\"
+Set-Location "$PSScriptRoot"
