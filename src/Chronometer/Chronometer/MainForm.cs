@@ -58,6 +58,13 @@ namespace Chronometer
         public MainForm()
         {
             Title = "Chronometer";
+
+            if (this.Platform.IsWpf)
+            {
+                Icon = Icon.FromResource("Chronometer.icon.ico", this.GetType().Assembly);
+            }
+            
+            
             MinimumSize = new Size(640, 480);
 
             var showButton = new Button { Text = "Show" };
