@@ -41,4 +41,12 @@
 	</Content>
   </ItemGroup>
 
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="pwsh ../../../Resolve-3rdPartyLicenses.ps1" />
+  </Target>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="pwsh ../../../src-installers/windows/Resolve-InstallFiles.ps1" />
+  </Target>
+
 </Project>
