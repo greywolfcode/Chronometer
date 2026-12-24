@@ -1,0 +1,76 @@
+name: Publish Windows App
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        configuration: [Release]
+
+    runs-on: windows-latest
+
+    env:
+      Solution_Name: Chronometer.sln
+
+    steps:
+
+    # Checkout repo
+    - name: Checkout
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    # Install the .NET Core workload
+    - name: Install .NET Core
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
+
+    # Install NSIS
+    - name: Install NSIS
+      run: winget install -e --id NSIS.NSIS --exact --silent --accept-package-agreements --accept-source-agreements
+
+    # Add NSIS to path
+    - name: Add NSIS to path
+      run: echo "C:\Program Files (x86)\NSIS" >> $env:GITHUB_PATH
+
+    # Restore the application 
+    - name: Restore the application
+      working-directory: .\src\Chronometer
+      run: dotnet restore "$env:Solution_Name"
+      env:
+        Configuration: ${{ matrix.configuration }}
+
+    # Create publish build
+    - name: Publish application
+      working-directory: .\src\Chronometer
+      run: dotnet publish -c Release -p:PublishProfile=".\Chronometer\Properties\PublishProfiles\Windows-x64.pubxml"
+
+    # Use PowerShell to compress the file to zip
+    - name: Create zip bundle
+      shell: pwsh
+      working-directory: .\src\Chronometer\Chronometer\bin\Wpf\Release\net10.0-windows\publish
+      run: Compress-Archive -Path ".\win-x64" -DestinationPath "$GITHUB_WORKSPACE\win-x64.zip"
+
+    # Use NSIS to create installer
+    - name: Create installer
+      working-directory: .\src-installers\windows
+      run: makensis installer.nsi
+    
+    # Upload zip to release
+    - name: Upload release zip build
+      env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: gh release upload ${{ github.event.release.tag_name }} win-x64.zip --clobber
+
+    # Upload zip to release
+    - name: Upload release installer build
+      env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: gh release upload ${{ github.event.release.tag_name }} .\src-installers\windows\Install.exe --clobber
