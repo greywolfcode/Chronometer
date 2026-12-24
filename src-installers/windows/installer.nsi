@@ -1,7 +1,9 @@
 ﻿!include "MUI.nsh"
 
+RequestExecutionLevel user
+
 Name "Chronometer"
-InstallDir "$PROGRAMFILES\Chronometer\"
+InstallDir "$LOCALAPPDATA\Chronometer\"
 OutFile "Install.exe"
 
 #create pages
