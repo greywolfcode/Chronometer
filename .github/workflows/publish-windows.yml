@@ -53,7 +53,7 @@ jobs:
     - name: Create zip bundle
       shell: pwsh
       working-directory: .\src\Chronometer\Chronometer\bin\Wpf\Release\net10.0-windows\publish
-      run: Compress-Archive -Path ".\win-x64" -DestinationPath "$GITHUB_WORKSPACE\win-x64.zip"
+      run: Compress-Archive -Path ".\win-x64\*" -DestinationPath "$env:$GITHUB_WORKSPACE\win-x64.zip"
 
     # Use NSIS to create installer
     - name: Create installer
@@ -64,7 +64,7 @@ jobs:
     - name: Upload release zip build
       env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      run: gh release upload ${{ github.event.release.tag_name }} win-x64.zip --clobber
+      run: gh release upload ${{ github.event.release.tag_name }} .\win-x64.zip --clobber
 
     # Upload zip to release
     - name: Upload release installer build
