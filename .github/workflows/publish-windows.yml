@@ -37,12 +37,10 @@ jobs:
     - name: Add NSIS to path
       run: echo "C:\Program Files (x86)\NSIS" >> $env:GITHUB_PATH
 
-    # Restore the application 
-    - name: Restore the application
+    # Setup tools
+    - name: Setup tools
       working-directory: .\src\Chronometer
-      run: dotnet restore Chronometer.slnx
-      env:
-        Configuration: ${{ matrix.configuration }}
+      run: dotnet tool restore
 
     # Create publish build
     - name: Publish application
