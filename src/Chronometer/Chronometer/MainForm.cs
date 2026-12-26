@@ -18,7 +18,7 @@ namespace Chronometer
             MaxValue = 59,
             FormatString = "00"
         };
-        private TextBox nameBox = new TextBox { PlaceholderText = "My Event" };
+        private TextArea nameBox = new TextArea { };
         private Timer timerForm = new Timer();
 
         private AboutDialog about = new AboutDialog
