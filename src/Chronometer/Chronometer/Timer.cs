@@ -76,9 +76,7 @@ namespace Chronometer
         public Timer()
 		{
 			Title = "Timer";
-
-            Width = 480;
-            Height = 480;
+            MinimumSize = new Size(480, 480);
 
             Content = new TableLayout
             {
