@@ -33,13 +33,30 @@ namespace Chronometer
 				field = value;
 			}
 		}
-		private Label nameLabel = new Label
+        public string eventRunner
+        {
+            get;
+            set
+            {
+                eventRunnerLabel.Text = value;
+                field = value;
+            }
+        }
+        private Label nameLabel = new Label
         {
             Text = "Event name",
             TextAlignment = Eto.Forms.TextAlignment.Center,
             VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
             Wrap = Eto.Forms.WrapMode.Word,
             Font = SystemFonts.Default(16)
+        };
+        private Label eventRunnerLabel = new Label
+        {
+            Text = "Event Runner",
+            TextAlignment = Eto.Forms.TextAlignment.Center,
+            VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
+            Wrap = Eto.Forms.WrapMode.Word,
+            Font = SystemFonts.Default(24)
         };
         private Label timeLabel = new Label
         {
@@ -65,6 +82,7 @@ namespace Chronometer
                 Padding = 10,
 				Items =
 				{
+                    eventRunnerLabel,
                     nameLabel,
 					"will start in",
                     timeLabel

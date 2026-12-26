@@ -18,6 +18,7 @@ namespace Chronometer
             MaxValue = 59,
             FormatString = "00"
         };
+        private TextArea eventRunnerBox = new TextArea { };
         private TextArea nameBox = new TextArea { };
         private Timer timerForm = new Timer();
 
@@ -87,6 +88,8 @@ namespace Chronometer
                 Padding = 10,
                 Items =
                 {
+                    "Event Runner: ",
+                    eventRunnerBox,
                     "Event Name: ",
                     nameBox,
                     "Event Time: ",
