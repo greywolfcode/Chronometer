@@ -65,7 +65,7 @@ namespace Chronometer
             TextAlignment = Eto.Forms.TextAlignment.Center,
             VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
             Wrap = Eto.Forms.WrapMode.Word,
-            Font = SystemFonts.Default(24)
+            Font = SystemFonts.Default(32)
         };
         private UITimer timer = new UITimer
         {
@@ -107,7 +107,7 @@ namespace Chronometer
                                         TextAlignment = Eto.Forms.TextAlignment.Center,
                                         VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
                                         Wrap = Eto.Forms.WrapMode.Word,
-                                        Font = SystemFonts.Default(32)
+                                        Font = SystemFonts.Default(24)
                                     },
                                     timeLabel
                                 }

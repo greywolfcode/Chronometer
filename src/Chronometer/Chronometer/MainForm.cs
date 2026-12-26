@@ -152,6 +152,8 @@ namespace Chronometer
             timerForm.eventTime = new TimeOnly((int)hourBox.Value, (int)minuteBox.Value);
 
             timerForm.Visible = true;
+            timerForm.BringToFront();
+            timerForm.Focus();
         }
     }
 }
