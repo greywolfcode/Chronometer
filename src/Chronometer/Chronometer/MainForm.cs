@@ -147,6 +147,7 @@ namespace Chronometer
         }
         private void showBox()
         {
+            timerForm.eventRunner = eventRunnerBox.Text;
             timerForm.eventName = nameBox.Text;
             timerForm.eventTime = new TimeOnly((int)hourBox.Value, (int)minuteBox.Value);
 
