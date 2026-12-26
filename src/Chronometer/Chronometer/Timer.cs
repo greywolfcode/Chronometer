@@ -77,25 +77,53 @@ namespace Chronometer
 		{
 			Title = "Timer";
 
-            Content = new StackLayout
+            Width = 480;
+            Height = 480;
+
+            Content = new TableLayout
             {
-                HorizontalContentAlignment = HorizontalAlignment.Center,
-                VerticalContentAlignment = VerticalAlignment.Center,
                 Padding = 20,
-                Spacing = 10,
-                Items =
+                Rows =
                 {
-                    eventRunnerLabel,
-                    nameLabel,
-                    new Label
+                    new TableRow
                     {
-                        Text = "will start in:",
-                        TextAlignment = Eto.Forms.TextAlignment.Center,
-                        VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
-                        Wrap = Eto.Forms.WrapMode.Word,
-                        Font = SystemFonts.Default(32)
+                        ScaleHeight = true
                     },
-                    timeLabel
+                    new TableRow(
+                        new TableCell 
+                        {
+                            ScaleWidth = true
+                        },
+                        new TableCell
+                        (
+                            new StackLayout
+                            {
+                                HorizontalContentAlignment = HorizontalAlignment.Center,
+                                Items =
+                                {
+                                    eventRunnerLabel,
+                                    nameLabel,
+                                    new Label
+                                    {
+                                        Text = "will start in:",
+                                        TextAlignment = Eto.Forms.TextAlignment.Center,
+                                        VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
+                                        Wrap = Eto.Forms.WrapMode.Word,
+                                        Font = SystemFonts.Default(32)
+                                    },
+                                    timeLabel
+                                }
+                            }
+                        ),    
+                        new TableCell
+                        {
+                            ScaleWidth = true
+                        }
+                    ),
+                    new TableRow
+                    {
+                        ScaleHeight = true
+                    }
                 }
             };
 
