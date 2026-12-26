@@ -54,10 +54,15 @@ namespace Chronometer
             }
 
         };
-        private ColorPicker picker = new ColorPicker
+        private ColorPicker backgroundPicker = new ColorPicker
         {
             Value = Colors.White
         };
+        private ColorPicker textPicker = new ColorPicker
+        {
+            Value = Colors.Black
+        };
+
 
 
         public MainForm()
@@ -78,14 +83,21 @@ namespace Chronometer
             var hideButton = new Button { Text = "Hide" };
             hideButton.Click += (sender, e) => timerForm.Visible = false;
 
-            picker.ValueChanged += (sender, e) =>
+            timerForm.BackgroundColor = backgroundPicker.Value;
+            timerForm.textColour = textPicker.Value;
+            backgroundPicker.ValueChanged += (sender, e) =>
             {
-                timerForm.BackgroundColor = picker.Value;
+                timerForm.BackgroundColor = backgroundPicker.Value;
+            };
+            textPicker.ValueChanged += (sender, e) =>
+            {
+                timerForm.textColour = textPicker.Value;
             };
 
             Content = new StackLayout
             {
                 Padding = 10,
+                Spacing = 5,
                 Items =
                 {
                     "Event Runner: ",
@@ -109,7 +121,16 @@ namespace Chronometer
                         Items =
                         {
                             "Background Colour: ",
-                            picker,
+                            backgroundPicker,
+                        }
+                    },
+                    new StackLayout
+                    {
+                        Orientation = Orientation.Horizontal,
+                        Items =
+                        {
+                            "Text Colour: ",
+                            textPicker,
                         }
                     },
                     new StackLayout

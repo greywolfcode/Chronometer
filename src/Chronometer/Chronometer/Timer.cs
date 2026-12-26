@@ -43,6 +43,18 @@ namespace Chronometer
                 field = value;
             }
         }
+        public Color textColour
+        {
+            get;
+            set
+            {
+                eventRunnerLabel.TextColor = value;
+                nameLabel.TextColor = value;
+                willStartLabel.TextColor = value;
+                timeLabel.TextColor = value;
+                field = value;
+            }
+        }
         private Label nameLabel = new Label
         {
             Text = "Event name",
@@ -66,6 +78,14 @@ namespace Chronometer
             VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
             Wrap = Eto.Forms.WrapMode.Word,
             Font = SystemFonts.Default(32)
+        };
+        private Label willStartLabel = new Label
+        {
+            Text = "will start in:",
+            TextAlignment = Eto.Forms.TextAlignment.Center,
+            VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
+            Wrap = Eto.Forms.WrapMode.Word,
+            Font = SystemFonts.Default(24)
         };
         private UITimer timer = new UITimer
         {
@@ -101,14 +121,7 @@ namespace Chronometer
                                 {
                                     eventRunnerLabel,
                                     nameLabel,
-                                    new Label
-                                    {
-                                        Text = "will start in:",
-                                        TextAlignment = Eto.Forms.TextAlignment.Center,
-                                        VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
-                                        Wrap = Eto.Forms.WrapMode.Word,
-                                        Font = SystemFonts.Default(24)
-                                    },
+                                    willStartLabel,
                                     timeLabel
                                 }
                             }
