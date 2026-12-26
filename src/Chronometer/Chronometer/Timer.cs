@@ -1,6 +1,7 @@
 using Eto.Drawing;
 using Eto.Forms;
 using System;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Chronometer
 {
@@ -48,7 +49,7 @@ namespace Chronometer
             TextAlignment = Eto.Forms.TextAlignment.Center,
             VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
             Wrap = Eto.Forms.WrapMode.Word,
-            Font = SystemFonts.Default(16)
+            Font = SystemFonts.Default(32)
         };
         private Label eventRunnerLabel = new Label
         {
@@ -64,7 +65,7 @@ namespace Chronometer
             TextAlignment = Eto.Forms.TextAlignment.Center,
             VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
             Wrap = Eto.Forms.WrapMode.Word,
-            Font = SystemFonts.Default(48)
+            Font = SystemFonts.Default(24)
         };
         private UITimer timer = new UITimer
         {
@@ -77,17 +78,26 @@ namespace Chronometer
 			Title = "Timer";
 
             Content = new StackLayout
-			{
+            {
                 HorizontalContentAlignment = HorizontalAlignment.Center,
-                Padding = 10,
-				Items =
-				{
+                VerticalContentAlignment = VerticalAlignment.Center,
+                Padding = 20,
+                Spacing = 10,
+                Items =
+                {
                     eventRunnerLabel,
                     nameLabel,
-					"will start in",
+                    new Label
+                    {
+                        Text = "will start in:",
+                        TextAlignment = Eto.Forms.TextAlignment.Center,
+                        VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
+                        Wrap = Eto.Forms.WrapMode.Word,
+                        Font = SystemFonts.Default(32)
+                    },
                     timeLabel
                 }
-			};
+            };
 
             //setup timer starting and stopping when timer is shown
             timer.Elapsed += (sender, e) =>
