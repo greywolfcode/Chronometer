@@ -53,6 +53,10 @@ namespace Chronometer
             }
 
         };
+        private ColorPicker picker = new ColorPicker
+        {
+            Value = Colors.White
+        };
 
 
         public MainForm()
@@ -73,6 +77,10 @@ namespace Chronometer
             var hideButton = new Button { Text = "Hide" };
             hideButton.Click += (sender, e) => timerForm.Visible = false;
 
+            picker.ValueChanged += (sender, e) =>
+            {
+                timerForm.BackgroundColor = picker.Value;
+            };
 
             Content = new StackLayout
             {
@@ -90,6 +98,15 @@ namespace Chronometer
                             hourBox,
                             ":",
                             minuteBox
+                        }
+                    },
+                    new StackLayout
+                    {
+                        Orientation = Orientation.Horizontal,
+                        Items =
+                        {
+                            "Background Colour: ",
+                            picker,
                         }
                     },
                     new StackLayout
