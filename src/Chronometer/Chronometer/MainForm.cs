@@ -60,9 +60,10 @@ namespace Chronometer
         };
         private ColorPicker textPicker = new ColorPicker
         {
-            Value = Colors.Black
+            Value = Colors.Black,
         };
         private string timeState = "pm";
+        private SaveHandler saveHandler = new SaveHandler();
 
 
         public MainForm()
