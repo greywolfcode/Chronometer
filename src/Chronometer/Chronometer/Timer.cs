@@ -65,7 +65,7 @@ namespace Chronometer
         };
         private Label eventRunnerLabel = new Label
         {
-            Text = "Event Runner",
+            Text = "Event Host",
             TextAlignment = Eto.Forms.TextAlignment.Center,
             VerticalAlignment = Eto.Forms.VerticalAlignment.Center,
             Wrap = Eto.Forms.WrapMode.Word,

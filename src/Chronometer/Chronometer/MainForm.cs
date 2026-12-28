@@ -115,7 +115,7 @@ namespace Chronometer
                 Spacing = 5,
                 Items =
                 {
-                    "Event Runner: ",
+                    "Event Host: ",
                     eventRunnerBox,
                     "Event Name: ",
                     nameBox,
