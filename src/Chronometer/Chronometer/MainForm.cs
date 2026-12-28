@@ -74,8 +74,12 @@ namespace Chronometer
             {
                 Icon = Icon.FromResource("Chronometer.icon.ico", this.GetType().Assembly);
             }
-            
-            
+
+            //use defaults
+            DefaultsData defaults = saveHandler.getDefaults();
+            setFromDefaults(defaults);
+
+
             MinimumSize = new Size(640, 480);
 
             var showButton = new Button { Text = "Show" };
@@ -163,6 +167,23 @@ namespace Chronometer
             };
 
 
+            var saveCommand = new Command { MenuText = "Save Defaults" };
+            saveCommand.Executed += (sender, e) =>
+            {
+                int[] textColour = new int[] { textPicker.Value.Rb, textPicker.Value.Gb, textPicker.Value.Bb, textPicker.Value.Ab };
+                int[] backgroundColour = new int[] { backgroundPicker.Value.Rb, backgroundPicker.Value.Gb, backgroundPicker.Value.Bb, backgroundPicker.Value.Ab };
+                DefaultsData data = new DefaultsData(eventRunnerBox.Text, nameBox.Text, (int)hourBox.Value, (int)minuteBox.Value, timeState, textColour, backgroundColour);
+
+                saveHandler.saveDefaults(data);
+            };
+            var resetCommand = new Command { MenuText = "Reset Defaults" };
+            resetCommand.Executed += (sender, e) =>
+            {
+                var blankDefaults = new DefaultsData();
+                saveHandler.saveDefaults(blankDefaults);
+                setFromDefaults(blankDefaults);
+            };
+
             var quitCommand = new Command { MenuText = "Quit", Shortcut = Application.Instance.CommonModifier | Keys.Q };
             quitCommand.Executed += (sender, e) => Application.Instance.Quit();
 
@@ -175,6 +196,12 @@ namespace Chronometer
             // create menu
             Menu = new MenuBar
             {
+               ApplicationItems =
+               {
+                    saveCommand,
+                    resetCommand
+               },
+
                 HelpItems =
                 {
                     licenseThirdPartyCommand
@@ -204,6 +231,16 @@ namespace Chronometer
             }
             
             return new TimeOnly(hourTime, minuteTime);
+        }
+        private void setFromDefaults(DefaultsData defaults)
+        {
+            eventRunnerBox.Text = defaults.EventHostName;
+            nameBox.Text = defaults.EventName;
+            hourBox.Value = defaults.EventHour;
+            minuteBox.Value = defaults.EventMinute;
+            timeState = defaults.TimeState; ;
+            textPicker.Value = Color.FromArgb(defaults.TextColour[0], defaults.TextColour[1], defaults.TextColour[2], defaults.TextColour[3]);
+            backgroundPicker.Value = Color.FromArgb(defaults.BackgroundColour[0], defaults.BackgroundColour[1], defaults.BackgroundColour[2], defaults.BackgroundColour[3]);
         }
     }
 }
