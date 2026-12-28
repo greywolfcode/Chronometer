@@ -63,4 +63,10 @@ Section "Uninstall"
     !include ".\uninstall.nsh"
 
     DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Chronometer"
+
+    #delete defaults file
+    SetShellVarContext current
+    Delete "$APPDATA\Chronometer\defaults.json"
+    RMDir "$APPDATA\Chronometer"
+
 SectionEnd

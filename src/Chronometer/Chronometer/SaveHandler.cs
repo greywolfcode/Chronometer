@@ -9,7 +9,7 @@ namespace Chronometer
     public class SaveHandler
     {
         private string defaultsDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Chronometer");
-        private string defaultsFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Chronometer", "defualts.json");
+        private string defaultsFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Chronometer", "defaults.json");
         private JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
         private DefaultsData data;
 
