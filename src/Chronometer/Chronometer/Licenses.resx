@@ -121,6 +121,15 @@
   <data name="EtoForms" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\..\..\docs\licenses-3rd-party\Eto.Forms__2.13.0.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
+  <data name="EtoGtk" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\..\..\docs\licenses-3rd-party\Eto.Platform.Gtk__2.13.0.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="EtoMac64" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\..\..\docs\licenses-3rd-party\Eto.Platform.Mac64__2.13.0.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="EtoWpf" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\..\..\docs\licenses-3rd-party\Eto.Platform.Wpf__2.13.0.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
   <data name="LICENSE" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\..\..\LICENSE;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>

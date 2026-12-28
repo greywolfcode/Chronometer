@@ -82,6 +82,69 @@ namespace Chronometer {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The BSD-3 License.
+        ///
+        ///AUTHORS
+        ///Copyright © 2011-2022 Curtis Wensley. All Rights Reserved.
+        ///Copyright © 2012-2013 Vivek Jhaveri. All Rights Reserved.
+        ///
+        ///Redistribution and use in source and binary forms, with or without modification, are permitted 
+        ///provided that the following conditions are met:
+        ///
+        ///1. Redistributions of source code must retain the above copyright notice, this list of conditions 
+        ///   and the following disclaimer.
+        ///
+        ///2. Redistributions in binary form must reproduce the above copyright notice, [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string EtoGtk {
+            get {
+                return ResourceManager.GetString("EtoGtk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The BSD-3 License.
+        ///
+        ///AUTHORS
+        ///Copyright © 2011-2022 Curtis Wensley. All Rights Reserved.
+        ///Copyright © 2012-2013 Vivek Jhaveri. All Rights Reserved.
+        ///
+        ///Redistribution and use in source and binary forms, with or without modification, are permitted 
+        ///provided that the following conditions are met:
+        ///
+        ///1. Redistributions of source code must retain the above copyright notice, this list of conditions 
+        ///   and the following disclaimer.
+        ///
+        ///2. Redistributions in binary form must reproduce the above copyright notice, [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string EtoMac64 {
+            get {
+                return ResourceManager.GetString("EtoMac64", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The BSD-3 License.
+        ///
+        ///AUTHORS
+        ///Copyright © 2011-2022 Curtis Wensley. All Rights Reserved.
+        ///Copyright © 2012-2013 Vivek Jhaveri. All Rights Reserved.
+        ///
+        ///Redistribution and use in source and binary forms, with or without modification, are permitted 
+        ///provided that the following conditions are met:
+        ///
+        ///1. Redistributions of source code must retain the above copyright notice, this list of conditions 
+        ///   and the following disclaimer.
+        ///
+        ///2. Redistributions in binary form must reproduce the above copyright notice, [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string EtoWpf {
+            get {
+                return ResourceManager.GetString("EtoWpf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to MIT License
         ///
         ///Copyright (c) 2026 greywolfcode

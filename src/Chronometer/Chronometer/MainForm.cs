@@ -47,7 +47,10 @@ namespace Chronometer
                 {
                     new TextArea
                     {
-                        Text = "Eto.Forms 2.13.0:\n\n" + Chronometer.Licenses.EtoForms,
+                        Text = "Eto.Forms 2.13.0:\n\n" + Chronometer.Licenses.EtoForms + 
+                               "\n\nEto.Platform.Wpf:\n\n" + Chronometer.Licenses.EtoWpf +
+                               "\n\nEto.Platform.Gtk:\n\n" + Chronometer.Licenses.EtoGtk +
+                               "\n\nEto.Platform.Mac64:\n\n" + Chronometer.Licenses.EtoMac64,
                         Height = 360
                     }
                 }
