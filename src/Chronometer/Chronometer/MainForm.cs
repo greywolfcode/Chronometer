@@ -9,7 +9,7 @@ namespace Chronometer
         private NumericStepper hourBox = new NumericStepper
         {
             MinValue = 0,
-            MaxValue = 23,
+            MaxValue = 11,
             FormatString = "00"
         };
         private NumericStepper minuteBox = new NumericStepper
@@ -62,7 +62,7 @@ namespace Chronometer
         {
             Value = Colors.Black
         };
-
+        private string timeState = "pm";
 
 
         public MainForm()
@@ -82,6 +82,21 @@ namespace Chronometer
 
             var hideButton = new Button { Text = "Hide" };
             hideButton.Click += (sender, e) => timerForm.Visible = false;
+
+            var timeStateButton = new Button { Text = "PM" };
+            timeStateButton.Click += (sender, e) =>
+            {
+                if (timeState == "pm")
+                {
+                    timeState = "am";
+                    timeStateButton.Text = "AM";
+                }
+                else
+                {
+                    timeState = "pm";
+                    timeStateButton.Text = "PM";
+                }
+            };
 
             timerForm.BackgroundColor = backgroundPicker.Value;
             timerForm.textColour = textPicker.Value;
@@ -112,7 +127,8 @@ namespace Chronometer
                         {
                             hourBox,
                             ":",
-                            minuteBox
+                            minuteBox,
+                            timeStateButton
                         }
                     },
                     new StackLayout
@@ -170,11 +186,23 @@ namespace Chronometer
         {
             timerForm.eventRunner = eventRunnerBox.Text;
             timerForm.eventName = nameBox.Text;
-            timerForm.eventTime = new TimeOnly((int)hourBox.Value, (int)minuteBox.Value);
+            timerForm.eventTime = convertTime();
 
             timerForm.Visible = true;
             timerForm.BringToFront();
             timerForm.Focus();
+        }
+        private TimeOnly convertTime()
+        {
+            var hourTime = (int)hourBox.Value;
+            var minuteTime = (int)minuteBox.Value;
+
+            if (timeState == "pm")
+            {
+                hourTime += 12;
+            }
+            
+            return new TimeOnly(hourTime, minuteTime);
         }
     }
 }
