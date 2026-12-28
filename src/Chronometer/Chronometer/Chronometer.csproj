@@ -42,6 +42,10 @@
 	</Content>
   </ItemGroup>
 
+  <ItemGroup Condition="'$(BuildPlatform)' == 'Mac64'">
+    <Content Include="MacIcon.icns" />
+  </ItemGroup>
+	
   <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
     <Exec Command="pwsh $(MSBuildProjectDirectory)/../../../Resolve-3rdPartyLicenses.ps1" />
   </Target>

@@ -473,6 +473,10 @@ File ..\..\src\Chronometer\Chronometer\bin\Wpf\Release\net10.0-windows\publish\w
 SetOutPath "$INSTDIR\"
 File ..\..\src\Chronometer\Chronometer\bin\Wpf\Release\net10.0-windows\publish\win-x64\Eto.Forms__2.13.0.txt
 SetOutPath "$INSTDIR\"
+File ..\..\src\Chronometer\Chronometer\bin\Wpf\Release\net10.0-windows\publish\win-x64\Eto.Platform.Gtk__2.13.0.txt
+SetOutPath "$INSTDIR\"
+File ..\..\src\Chronometer\Chronometer\bin\Wpf\Release\net10.0-windows\publish\win-x64\Eto.Platform.Mac64__2.13.0.txt
+SetOutPath "$INSTDIR\"
 File ..\..\src\Chronometer\Chronometer\bin\Wpf\Release\net10.0-windows\publish\win-x64\Eto.Platform.Wpf__2.13.0.txt
 SetOutPath "$INSTDIR\"
 File ..\..\src\Chronometer\Chronometer\bin\Wpf\Release\net10.0-windows\publish\win-x64\Eto.Wpf.dll
