@@ -45,11 +45,11 @@ jobs:
       working-directory: ./src/Chronometer/Chronometer/bin/Gtk/Release/net10.0-windows/publish
       run: Compress-Archive -Path "./linux-x64/*" -DestinationPath "$env:GITHUB_WORKSPACE/linux-x64.zip"
 
-    # Use NSIS to create installer
+    # Use DotnetPackaging to create AppImage
     - name: Create installer
       shell: pwsh
       working-directory: ./src-installers/linux
-      run: Build-AppImage.ps1
+      run: ./Build-AppImage.ps1
     
     # Upload zip to release
     - name: Upload release zip build

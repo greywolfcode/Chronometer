@@ -1,4 +1,4 @@
-name: Publish Linux App
+name: Publish Mac OS App
 
 on:
   release:
@@ -49,4 +49,4 @@ jobs:
     - name: Upload release zip build
       env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      run: gh release upload ${{ github.event.release.tag_name }} ./osx-arm6.zip --clobber
+      run: gh release upload ${{ github.event.release.tag_name }} ./osx-arm64.zip --clobber
