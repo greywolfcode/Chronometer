@@ -14,9 +14,9 @@ UninstallIcon ".\icon_uninstall.ico"
 VIAddVersionKey "ProductName" "Chronometer"
 VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 greywolfcode"
 VIAddVersionKey "FileDescription" "Chronometer Installer"
-VIAddVersionKey "ProductVersion" "0.1.0.0"
-VIAddVersionKey "FileVersion" "0.1.0.0"
-VIProductVersion 0.1.0.0
+VIAddVersionKey "ProductVersion" "1.0.0.0"
+VIAddVersionKey "FileVersion" "1.0.0.0"
+VIProductVersion 1.0.0.0
 
 #create pages
 !insertmacro MUI_PAGE_WELCOME
