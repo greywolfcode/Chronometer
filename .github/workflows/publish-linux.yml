@@ -61,4 +61,4 @@ jobs:
     - name: Upload release installer build
       env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      run: gh release upload ${{ github.event.release.tag_name }} ./src-installers/windows/Chronometer.AppImage --clobber
+      run: gh release upload ${{ github.event.release.tag_name }} ./src-installers/linux/Chronometer.AppImage --clobber
